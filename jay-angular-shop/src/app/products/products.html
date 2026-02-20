@@ -1,0 +1,66 @@
+<!-- ===== PRODUCTS COMPONENT ===== -->
+
+<!-- Bonus: Cart Summary Bar -->
+<div class="cart-bar">
+  <div class="cart-bar-left">
+    <span class="cart-emoji">🧺</span>
+    <div>
+      <p class="cart-label">Items in Cart</p>
+      <strong class="cart-count">{{ cartCount }} item{{ cartCount !== 1 ? 's' : '' }}</strong>
+    </div>
+  </div>
+  <div class="cart-bar-right">
+    <p class="cart-label">Total</p>
+    <strong class="cart-total">&#8369;{{ cartTotal }}</strong>
+  </div>
+</div>
+
+<!-- Bonus: Category Filter using *ngFor -->
+<div class="filter-bar">
+  <button
+    *ngFor="let cat of categories"
+    class="filter-btn"
+    [class.active]="selectedCategory === cat"
+    (click)="filterBy(cat)">
+    {{ cat }}
+  </button>
+</div>
+
+<!-- Part 5: *ngFor to display products -->
+<div class="products-grid">
+
+  <div class="product-card" *ngFor="let product of filteredProducts">
+
+    <!-- Bonus: Product image -->
+    <div class="product-img-wrap">
+      <img [src]="product.image" [alt]="product.name" class="product-img" />
+
+      <!-- Part 7: *ngIf availability badge -->
+      <span class="badge-available" *ngIf="product.available">&#10003; Available</span>
+      <span class="badge-unavailable" *ngIf="!product.available">&#10007; Out of Stock</span>
+
+      <span class="category-tag">{{ product.category }}</span>
+    </div>
+
+    <div class="product-info">
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="product-price">Price: &#8369;{{ product.price }}</p>
+
+      <!-- Part 7: *ngIf availability text -->
+      <p class="avail-text avail-in" *ngIf="product.available">Available</p>
+      <p class="avail-text avail-out" *ngIf="!product.available">Out of Stock</p>
+
+      <div class="product-footer">
+        <!-- Part 6: Event binding (click) addToCart -->
+        <button
+          class="btn-cart"
+          (click)="addToCart(product)"
+          [disabled]="!product.available">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
